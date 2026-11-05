@@ -6,7 +6,29 @@
     <title>Document</title>
     <link rel="stylesheet" href="css.css">
     <style>
-
+        .featured-cars {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .featured-car {
+            border: 2px solid #999;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .featured-car img {
+            display: block;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .featured-car h2 { margin: 12px; }
+        .featured-car h2 .featured-label { text-decoration: underline; }
+        @media (max-width: 600px) {
+            .featured-cars { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -18,6 +40,8 @@
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
+
+
 
     <nav aria-label="Vehicle filters">
         <label for="make">Make:</label>
@@ -60,7 +84,22 @@
 
         <button type="button" id="search-vehicles">Search</button>
     </nav>
-
+    <section class="featured-cars" aria-label="Featured cars">
+        <article class="featured-car">
+            <img src="featured-1.jpg" alt="Featured car 1">
+            <h2><span class="featured-label">Featured</span> 1</h2>
+        </article>
+        <article class="featured-car">
+            <img src="featured-2.webp" alt="Featured car 2">
+            <h2><span class="featured-label">Featured</span> 2</h2>
+        </article>
+        <article class="featured-car">
+            <img src="1789989419475-06dd9a57-e845-4b0f-aca9-8c90a5ffacdd.webp" alt="Featured car 3">
+            <h2><span class="featured-label">Featured</span> 3</h2>
+            /* this area contains the code for displaying the third featured car that is underlined to make the text easier to find and read */
+            
+        </article>
+    </section>
     
 
 
