@@ -1,12 +1,23 @@
-body {font-family: Arial, sans-serif; font-size: 18px; margin: 0; padding: 0; background-color: #ebe4e4;
-            margin: 0;
-            color: #fff;
-            text-shadow: 1px 1px 3px #000;
-        }
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  font-size: clamp(16px, 2vw, 18px);
+  color: #fff;
+  text-shadow: 1px 1px 3px #000;
+  background-color: #ebe4e4;
+}
 
 body {
   background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("Baldwin_Subaru1-1-1-1.webp");
   background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 /*this is the background image for the about page, it is a picture of a car dealership with a dark overlay to make the text more readable.
 */
@@ -19,9 +30,11 @@ body {
 
 .main-navigation ul {
             display: flex;
+      flex-wrap: wrap;
+      align-items: center;
             gap: 1.5rem;
             margin: 0;
-            padding: 1rem 2rem;
+      padding: 1rem clamp(1rem, 4vw, 2rem);
             list-style: none;
         }
 
@@ -35,8 +48,21 @@ body {
         }
 
 div {
-  width: 3000px;
-  border: 150px solid rgb(0, 0, 0);
-  padding: 500px;
-  margin: 200px;
+  width: min(100% - 2rem, 75rem);
+  border: clamp(1px, 0.5vw, 8px) solid rgb(0, 0, 0);
+  padding: clamp(1rem, 4vw, 2rem);
+  margin: 2rem auto;
 }
+
+@media (max-width: 600px) {
+  .main-navigation ul {
+    gap: 0.75rem 1rem;
+    padding-block: 0.75rem;
+  }
+
+  div {
+    width: calc(100% - 1rem);
+    margin-block: 1rem;
+  }
+}
+
