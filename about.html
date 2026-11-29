@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us</title>
+    <title>About Us | Wheels on Fire</title>
     <link rel="stylesheet" href="css2.css">
     <style>
         body {
             margin: 0;
-        }
-
-        body {
-            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background-color: #f7f7f7;
         }
 
         nav {
@@ -20,6 +20,9 @@
             left: 0;
             width: 100%;
             box-sizing: border-box;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
             padding: 1rem 2rem;
             background-color: #222;
             z-index: 1000;
@@ -28,33 +31,127 @@
         nav a {
             color: white;
             text-decoration: none;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
         }
 
         main {
-            padding: 4rem 2rem 2rem;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 7rem 2rem 4rem;
+        }
+
+        .about-card {
+            padding: 2.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: #b21f1f;
+            font-size: 2.5rem;
+        }
+
+        .intro {
+            margin-top: 0;
+            margin-bottom: 2rem;
+            color: #555;
+            font-size: 1.15rem;
+        }
+
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.35rem;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .value {
+            padding: 1.25rem;
+            text-align: center;
+            background-color: #f2f2f2;
+            border-top: 3px solid #b21f1f;
+            border-radius: 6px;
+        }
+
+        .value strong {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: #222;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 1rem;
+            }
+
+            main {
+                padding: 6rem 1rem 2rem;
+            }
+
+            .about-card {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .values {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
         <a href="contact.html">Contact</a>
     </nav>
+
     <main>
-    <h1>About Us</h1>
-    <h4>I’m John O’Reilly, the proud owner of Wheels on Fire and, depending on who you ask, a man with a slightly unhealthy obsession with cars.
+        <article class="about-card">
+            <h1>About Wheels on Fire</h1>
+            <p class="intro">Helping drivers find cars with character, quality and personality.</p>
 
-I’ve been in the car business for as long as I can remember. I’ve always believed that a great car should be more than just a way of getting from A to B. It should have character. It should put a smile on your face when you turn the key. And, ideally, it shouldn’t make any alarming noises halfway down the road.
+            <h2>Our Story</h2>
+            <p>I’m John O’Reilly, the proud owner of Wheels on Fire and, by my own admission, a little obsessed with cars. I’ve worked in the car business for as long as I can remember, and I believe a great car should be more than a way to get from A to B. It should have character, inspire confidence and put a smile on your face.</p>
 
-I’m a bit of a perfectionist. I like things done properly, from a perfectly tuned engine to a car that looks just right sitting on the forecourt. I’ll happily spend hours listening to an engine, checking the details, and making sure everything is as it should be. I’m probably more particular about cars than I am about people although cars tend to complain less.
+            <p>I’m a perfectionist about the details. From checking a perfectly tuned engine to making sure a car looks right on the forecourt, I take the time to inspect every vehicle carefully. It means that when you visit, you can expect honest advice and a car that has been looked after properly.</p>
 
-Over the years, I’ve built up a collection of cars that I’m genuinely proud of, each with its own character, history, and quirks. Some are beautiful, some are fast, some are wonderfully impractical, and a few are all three. That’s what makes cars interesting.
+            <h2>Our Collection</h2>
+            <p>Our collection includes beautiful classics, quick performance cars and dependable everyday vehicles with a little personality. Some are practical, some are wonderfully impractical, and a few manage to be all three. We choose cars for their history, condition and character, not simply because they are large or loud.</p>
 
-Wheels on Fire is about sharing that passion. Whether you’re looking for your next dream car, something reliable with a bit of personality, or simply want to admire some seriously good machinery, you’re in the right place.
+            <div class="values" aria-label="What we offer">
+                <div class="value"><strong>Carefully Selected</strong>Quality cars chosen with attention to detail</div>
+                <div class="value"><strong>Honest Advice</strong>Clear information and help you can trust</div>
+                <div class="value"><strong>Personal Service</strong>Support before, during and after purchase</div>
+            </div>
 
-I’m here to help you find a car you’ll love because life’s too short to drive something boring.
+            <h2>Why Choose Us?</h2>
+            <p>At Wheels on Fire, we enjoy matching people with vehicles they will love. Whether you are searching for a dream car, a reliable first car or simply want to admire something special, we are here to help. We take the time to understand what you need and make the process straightforward and enjoyable.</p>
 
-And if you happen to hear an engine running perfectly when you visit, there’s a very good chance I’ve been tinkering with it..</h4>
+            <p>Life is too short to drive something boring. If you hear an engine running smoothly when you visit, there is a good chance I’ve been tinkering with it.</p>
+        </article>
     </main>
 </body>
 </html>
