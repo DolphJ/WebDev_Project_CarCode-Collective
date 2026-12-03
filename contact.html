@@ -58,17 +58,39 @@
     <h1>Contact Us</h1>
     
     <p>Have questions or want to learn more about our services? Reach out to us!👍</p>
-    <form action="submit_form.php" method="post">
+    <form id="contact-form">
         <label for="name">Name:</label>
         <input type="text" id="name" name="name" required>
 
         <label for="email">Email:</label>
         <input type="email" id="email" name="email" required>
 
-        <label for="message">Message:</label>
-        <textarea id="message" name="message" required></textarea>
+        <label for="inquiry-reason">Reason for Inquiry:</label>
+        <select id="inquiry-reason" name="inquiry-reason" required>
+            <option value="" selected disabled>Select a reason</option>
+            <option value="services">Feedback</option>
+            <option value="general">General question</option>
+            <option value="other">Technical support</option>
+        </select>
 
-        <button type="submit">Send Message</button>
+        <div id="message-field" hidden>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message"></textarea>
+        </div>
+
+        <script>
+            const inquiryReason = document.getElementById("inquiry-reason");
+            const messageField = document.getElementById("message-field");
+            const message = document.getElementById("message");
+
+            inquiryReason.addEventListener("change", () => {
+                const showMessage = inquiryReason.value !== "";
+                messageField.hidden = !showMessage;
+                message.required = showMessage;
+            });
+        </script>
+
+        <button type="submit">Submit</button>
     </form>
 
     <section aria-label="Opening hours">
@@ -82,6 +104,16 @@
         </ul>
     </section>
     </main>
+
+        <script>
+            document.getElementById("contact-form").addEventListener("submit", (event) => {
+                event.preventDefault();
+                alert("You have successfully submitted the form!");
+                event.currentTarget.reset();
+                messageField.hidden = true;
+                message.required = false;
+            });
+        </script>
 
 </body>
 </html>
